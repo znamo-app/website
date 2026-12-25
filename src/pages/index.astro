@@ -1,0 +1,70 @@
+---
+// `/` picks a language and moves on: the one chosen from the menu before, or
+// else the first of the browser's languages the site has (live ones only),
+// or else English. Without script, or for a crawler, it is a plain list of the
+// languages. It is the hreflang x-default.
+import Head from "../components/Head.astro"
+import { defaultLocale, liveLocales, locales, storageKey } from "../i18n/locales"
+
+const live = liveLocales.map((locale) => locale.slug)
+const all = locales.map((locale) => locale.slug)
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <script is:inline define:vars={{ live, all, defaultLocale, storageKey }}>
+      ;(() => {
+        // A browser language → one of ours. Serbian without a script is Latin,
+        // the one most read on screens in Serbia; Serbo-Croatian (sh) and
+        // Montenegrin (cnr) go to Serbian Latin too.
+        const match = (tag) => {
+          const lower = tag.toLowerCase()
+          const language = lower.split("-")[0]
+          if (language === "sr") return lower.includes("cyrl") ? "sr-cyrl" : "sr"
+          if (language === "sh" || language === "cnr") return "sr"
+          return language
+        }
+        let chosen = null
+        try {
+          const stored = localStorage.getItem(storageKey)
+          if (all.includes(stored)) chosen = stored
+        } catch {}
+        if (!chosen) {
+          for (const tag of navigator.languages ?? [navigator.language]) {
+            const slug = match(tag)
+            if (live.includes(slug)) {
+              chosen = slug
+              break
+            }
+          }
+        }
+        location.replace(`/${chosen ?? defaultLocale}/${location.hash}`)
+      })()
+    </script>
+    <Head
+      title="Znamo: courses you make, share and keep"
+      description="Write a course on your own computer and hand it to your students with a code. No platform in between, no account, and it works offline. Free and open source."
+    />
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="nav">
+        <span class="brand"><img src="/logo.svg" alt="" /><span class="wordmark">znamo.</span></span>
+      </header>
+      <main>
+        <ul class="languages">
+          {
+            liveLocales.map((locale) => (
+              <li>
+                <a class="btn" href={`/${locale.slug}/`} hreflang={locale.tag} lang={locale.tag}>
+                  {locale.name}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </main>
+    </div>
+  </body>
+</html>

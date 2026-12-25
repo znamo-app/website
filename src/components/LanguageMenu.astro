@@ -1,0 +1,57 @@
+---
+// The language menu: links to the same section in every language. Picking one
+// is remembered, so `/` opens that language next time.
+import { locales, storageKey } from "../i18n/locales"
+
+interface Props {
+  current: string
+  label: string
+}
+
+const { current, label } = Astro.props
+const here = locales.find((locale) => locale.slug === current)!
+---
+
+<details class="lang">
+  <summary aria-label={label}><span lang={here.tag}>{here.name}</span></summary>
+  <ul>
+    {
+      locales.map((locale) => (
+        <li>
+          <a
+            href={`/${locale.slug}/`}
+            hreflang={locale.tag}
+            lang={locale.tag}
+            data-lang={locale.slug}
+            aria-current={locale.slug === current ? "page" : undefined}
+          >
+            {locale.name}
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</details>
+
+<script is:inline define:vars={{ storageKey }}>
+  for (const link of document.querySelectorAll(".lang a[data-lang]")) {
+    link.addEventListener("click", () => {
+      try {
+        localStorage.setItem(storageKey, link.dataset.lang)
+      } catch {}
+      // Keep the reader in the same section.
+      if (location.hash) link.href = link.pathname + location.hash
+    })
+  }
+  // Close the menu on Escape or a click elsewhere.
+  const menu = document.querySelector(".lang")
+  document.addEventListener("click", (event) => {
+    if (menu.open && !menu.contains(event.target)) menu.open = false
+  })
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && menu.open) {
+      menu.open = false
+      menu.querySelector("summary").focus()
+    }
+  })
+</script>
