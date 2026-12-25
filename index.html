@@ -73,6 +73,10 @@ h3{font-weight:800;font-size:20px}
 .step::before{counter-increment:step;content:counter(step);display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:12px;background:var(--forest);color:var(--paper);font-weight:800}
 .step p{color:var(--muted)}
 
+.mark{background:var(--forest);color:var(--paper);border-radius:28px;padding:72px 48px;display:flex;flex-direction:column;align-items:center;gap:20px;text-align:center}
+.mark img{width:240px;height:240px;display:block}
+.mark .word{font-weight:800;font-size:64px;letter-spacing:-.04em;line-height:1}
+.mark .say{font-size:18px;color:#D8DDD2}
 .band{background:var(--forest);color:var(--paper);border-radius:28px;padding:48px;display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;align-items:center}
 .band .text{display:flex;flex-direction:column;gap:8px;flex:1 1 400px;min-width:0}
 .band .title{font-weight:800;font-size:36px;letter-spacing:-.03em;line-height:1.1}
@@ -86,6 +90,9 @@ footer nav{display:flex;flex-wrap:wrap;gap:24px}
   .wrap{padding:24px 20px 48px}
   .section{grid-template-columns:1fr;gap:24px}
   .band{padding:32px}
+  .mark{padding:48px 24px}
+  .mark img{width:160px;height:160px}
+  .mark .word{font-size:44px}
   .links{gap:18px}
 }
 @media (max-width:560px){
@@ -174,6 +181,12 @@ footer nav{display:flex;flex-wrap:wrap;gap:24px}
         <li><svg width="22" height="22" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 0 L32 32 L0 32 Z" fill="#E5955A"/></svg><span>Once it's downloaded, the course works offline, and your progress stays on your device.</span></li>
         <li><svg width="22" height="22" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 0 A16 16 0 1 1 15.99 0 Z M16 9 A7 7 0 1 0 16.01 9 Z" fill="#A0B4DB" fill-rule="evenodd"/></svg><span>When your teacher publishes a new version, you're offered it, and you can go back to the one you had.</span></li>
       </ul>
+    </section>
+
+    <section class="mark" aria-label="The Znamo logo">
+      <img src="logo.svg" alt="" width="240" height="240">
+      <p class="word">znamo.</p>
+      <p class="say">Said “ZNAH-mo”: Serbian for “we&nbsp;know”.</p>
     </section>
 
     <section class="sharing" id="sharing">
