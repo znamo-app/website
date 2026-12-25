@@ -1,436 +1,209 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Course boy — local-first course sharing</title>
-<meta name="description" content="Course boy is a local-first course authoring and sharing app. Courses live on your device, move peer-to-peer or on paper, version like real work, and can be owned by more than one key — without a cloud account or a central hosting service." />
-<link rel="icon" href="data:," />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Znamo: courses you make, share and keep</title>
+<meta name="description" content="Write a course on your own computer and hand it to your students with a code. No platform in between, no account, and it works offline. Free and open source.">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-:root {
-  --bg: #0b0f14;
-  --bg-alt: #10161d;
-  --card: #141b23;
-  --border: #232d38;
-  --text: #e7edf3;
-  --text-dim: #9fb0c0;
-  --accent: #f2a900;
-  --accent-dim: #b98200;
+@font-face{font-family:Manrope;font-weight:200 800;font-display:swap;src:url(fonts/manrope-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Manrope;font-weight:200 800;font-display:swap;src:url(fonts/manrope-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:Manrope;font-weight:200 800;font-display:swap;src:url(fonts/manrope-cyrillic.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+
+:root{
+  --paper:#F1ECE2; --forest:#2F4438; --sage:#CED99D; --apricot:#E5955A; --cornflower:#A0B4DB;
+  --sage-text:#4D6A1F; --muted:#4A5A50; --white:#FFFFFF;
 }
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--forest);font-family:Manrope,system-ui,sans-serif;font-size:17px;line-height:1.55}
+a{color:var(--forest)}
+a:hover{color:#3D5A99}
+:focus-visible{outline:3px solid #3D5A99;outline-offset:3px;border-radius:6px}
+.wrap{max-width:1200px;margin:0 auto;padding:32px 40px 64px;display:flex;flex-direction:column;gap:88px}
+main{display:flex;flex-direction:column;gap:88px}
+h1,h2,h3,p{margin:0}
+h2{font-weight:800;font-size:clamp(30px,3.4vw,40px);letter-spacing:-.03em;line-height:1.1}
+h3{font-weight:800;font-size:20px}
 
-* { box-sizing: border-box; }
+.nav{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand img{width:40px;height:40px}
+.wordmark{font-weight:800;font-size:26px;letter-spacing:-.04em}
+.links{display:flex;flex-wrap:wrap;align-items:center;gap:28px;font-weight:600}
+.links a{text-decoration:none}
 
-html, body {
-  margin: 0;
-  padding: 0;
-  background: var(--bg);
-  color: var(--text);
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-  line-height: 1.6;
+.btn{display:inline-block;text-decoration:none;padding:14px 26px;border-radius:999px;font-weight:600;border:2px solid var(--forest)}
+.btn-solid{background:var(--forest);color:var(--paper)}
+.btn-solid:hover{background:#25352C;color:var(--paper)}
+.btn-sage{background:var(--sage);border-color:var(--sage);color:var(--forest)}
+.btn-sage:hover{color:var(--forest);filter:brightness(1.05)}
+
+.hero{display:flex;flex-wrap:wrap;gap:56px;align-items:center}
+.hero-text{flex:1 1 480px;min-width:0;display:flex;flex-direction:column;gap:28px}
+.eyebrow{font-size:15px;letter-spacing:.14em;text-transform:uppercase;color:var(--sage-text);font-weight:600}
+.hero h1{font-weight:800;font-size:clamp(42px,5.4vw,68px);line-height:1.04;letter-spacing:-.04em}
+.lede{font-size:20px;max-width:520px}
+.actions{display:flex;flex-wrap:wrap;gap:14px}
+.small{font-size:15px;color:var(--muted)}
+.hero-art{flex:1 1 420px;min-width:0;display:flex;flex-direction:column;align-items:center}
+.shapes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%;max-width:400px}
+.shapes svg{width:100%;display:block}
+.code-card{width:100%;max-width:440px;margin-top:-48px;background:var(--white);border-radius:20px;padding:24px 28px;display:flex;flex-direction:column;gap:14px;box-shadow:0 12px 32px rgba(47,68,56,.12)}
+.code-card .row{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.pill{padding:6px 12px;border-radius:999px;background:var(--sage);font-size:13px;font-weight:600;white-space:nowrap}
+.code{display:flex;align-items:center;gap:12px;background:var(--paper);border-radius:12px;padding:10px 14px}
+.code span:first-child{font-weight:800;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.code span:last-child{padding:8px 14px;border-radius:999px;background:var(--forest);color:var(--paper);font-size:14px;font-weight:600}
+
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+.card{background:var(--white);border-radius:20px;padding:28px;display:flex;flex-direction:column;gap:12px}
+.card p{color:var(--muted)}
+
+.section{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:48px;align-items:start}
+.section .intro{display:flex;flex-direction:column;gap:14px}
+.list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:18px}
+.list li{display:flex;gap:16px;align-items:flex-start}
+.list li svg{flex:none;margin-top:3px}
+.sharing{display:flex;flex-direction:column;gap:28px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px;counter-reset:step}
+.step{background:var(--white);border-radius:20px;padding:28px;display:flex;flex-direction:column;gap:10px}
+.step::before{counter-increment:step;content:counter(step);display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:12px;background:var(--forest);color:var(--paper);font-weight:800}
+.step p{color:var(--muted)}
+
+.band{background:var(--forest);color:var(--paper);border-radius:28px;padding:48px;display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;align-items:center}
+.band .text{display:flex;flex-direction:column;gap:8px;flex:1 1 400px;min-width:0}
+.band .title{font-weight:800;font-size:36px;letter-spacing:-.03em;line-height:1.1}
+.band .sub{font-size:18px;color:#D8DDD2}
+
+footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;font-size:15px;color:var(--muted)}
+footer nav{display:flex;flex-wrap:wrap;gap:24px}
+
+@media (max-width:760px){
+  .wrap,main{gap:64px}
+  .wrap{padding:24px 20px 48px}
+  .section{grid-template-columns:1fr;gap:24px}
+  .band{padding:32px}
+  .links{gap:18px}
 }
-
-.wrap {
-  max-width: 960px;
-  margin: 0 auto;
-  padding: 0 24px;
-}
-
-a { color: var(--accent); text-decoration: none; }
-a:hover { text-decoration: underline; }
-
-.nav {
-  position: sticky;
-  top: 0;
-  z-index: 10;
-  background: rgba(11, 15, 20, 0.85);
-  backdrop-filter: blur(8px);
-  border-bottom: 1px solid var(--border);
-}
-
-.nav-inner {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding-top: 16px;
-  padding-bottom: 16px;
-}
-
-.brand {
-  font-weight: 700;
-  font-size: 1.1rem;
-  letter-spacing: 0.02em;
-}
-
-.nav-links { display: flex; gap: 24px; }
-.nav-links a { color: var(--text-dim); font-size: 0.95rem; }
-.nav-links a:hover { color: var(--text); text-decoration: none; }
-
-.hero {
-  padding: 96px 0 72px;
-  text-align: center;
-}
-
-.hero h1 {
-  font-size: clamp(1.8rem, 4vw, 2.6rem);
-  margin: 0 0 24px;
-  line-height: 1.25;
-}
-
-.lede {
-  color: var(--text-dim);
-  font-size: 1.1rem;
-  max-width: 640px;
-  margin: 0 auto 36px;
-}
-
-.cta-row {
-  display: flex;
-  gap: 16px;
-  justify-content: center;
-  flex-wrap: wrap;
-}
-
-.btn {
-  display: inline-block;
-  padding: 12px 22px;
-  border-radius: 8px;
-  font-weight: 600;
-  font-size: 0.95rem;
-}
-
-.btn:hover { text-decoration: none; }
-
-.btn-primary {
-  background: var(--accent);
-  color: #1a1200;
-}
-.btn-primary:hover { background: var(--accent-dim); }
-
-.btn-ghost {
-  border: 1px solid var(--border);
-  color: var(--text);
-}
-.btn-ghost:hover { border-color: var(--accent); }
-
-.section {
-  padding: 64px 0;
-  border-top: 1px solid var(--border);
-}
-
-.section.alt { background: var(--bg-alt); }
-
-.section h2 {
-  font-size: 1.6rem;
-  margin: 0 0 8px;
-}
-
-.eyebrow {
-  display: inline-block;
-  font-size: 0.78rem;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--accent-dim);
-  margin: 0 0 10px;
-}
-
-.eyebrow.roadmap { color: var(--text-dim); }
-
-.section p {
-  color: var(--text-dim);
-  max-width: 720px;
-}
-
-.section .note {
-  margin-top: 28px;
-  font-size: 0.95rem;
-}
-
-.grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 16px;
-  margin: 28px 0;
-}
-
-.grid-3 { grid-template-columns: repeat(3, 1fr); }
-.grid-4 { grid-template-columns: repeat(4, 1fr); }
-
-.card {
-  background: var(--card);
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  padding: 18px 20px;
-}
-
-.card h3 {
-  margin: 0 0 8px;
-  font-size: 1.02rem;
-}
-
-.card p {
-  margin: 0;
-  color: var(--text-dim);
-  font-size: 0.92rem;
-  max-width: none;
-}
-
-.card .step {
-  display: inline-block;
-  font-size: 0.78rem;
-  font-weight: 700;
-  color: var(--accent-dim);
-  margin-bottom: 6px;
-}
-
-.footer {
-  border-top: 1px solid var(--border);
-  padding: 28px 0 40px;
-}
-
-.footer-inner {
-  display: flex;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 12px;
-  color: var(--text-dim);
-  font-size: 0.9rem;
-}
-
-@media (max-width: 640px) {
-  .grid, .grid-3, .grid-4 { grid-template-columns: 1fr; }
-  .footer-inner { flex-direction: column; }
+@media (max-width:560px){
+  .links a:not(.btn){display:none}
 }
 </style>
 </head>
 <body>
+<div class="wrap" id="top">
+
   <header class="nav">
-    <div class="wrap nav-inner">
-      <span class="brand">Course boy</span>
-      <nav class="nav-links">
-        <a href="https://github.com/sljuka/course-boy" target="_blank" rel="noopener">GitHub</a>
-      </nav>
-    </div>
+    <a class="brand" href="#top"><img src="logo.svg" alt=""><span class="wordmark">znamo.</span></a>
+    <nav class="links" aria-label="Main">
+      <a href="#teachers">For teachers</a>
+      <a href="#students">For students</a>
+      <a href="#sharing">How sharing works</a>
+      <a class="btn btn-solid" href="https://github.com/znamo-app/znamo/releases/latest">Download</a>
+    </nav>
   </header>
 
   <main>
+
     <section class="hero">
-      <div class="wrap">
-        <h1>Courses that belong to the people who make and take them.</h1>
-        <p class="lede">
-          Course boy is a local-first course authoring and sharing app, built for freedom,
-          privacy, and learning together. No cloud account. No central hosting service.
-          Course files live on your device, versioned like real work, and teachers share
-          them directly with students &mdash; over a peer-to-peer network, or on paper.
-        </p>
-        <div class="cta-row">
-          <a class="btn btn-primary" href="https://github.com/sljuka/course-boy" target="_blank" rel="noopener">View on GitHub</a>
-          <a class="btn btn-ghost" href="#plan">See the plan</a>
+      <div class="hero-text">
+        <p class="eyebrow" lang="sr">Zajedno znamo više.</p>
+        <h1>Together we know more.</h1>
+        <p class="lede">Write a course on your own computer and hand it to your students with a code. No platform in between, no account to make, and it keeps working offline.</p>
+        <div class="actions">
+          <a class="btn btn-solid" href="https://github.com/znamo-app/znamo/releases/latest">Download for free</a>
+          <a class="btn" href="#students">I have a code</a>
+        </div>
+        <p class="small">macOS · Windows · Linux · Android app for students · open source</p>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="shapes">
+          <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="50" fill="#CED99D"/></svg>
+          <svg viewBox="0 0 100 100"><path d="M50 0 L100 100 L0 100 Z" fill="#E5955A"/></svg>
+          <svg viewBox="0 0 100 100"><path d="M50 0 A50 50 0 1 1 49.99 0 Z M50 30 A20 20 0 1 0 50.01 30 Z" fill="#A0B4DB" fill-rule="evenodd"/></svg>
+          <svg viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="#2F4438"/></svg>
+        </div>
+        <div class="code-card">
+          <div class="row"><h3>Fractions, step by step</h3><span class="pill">12 lessons</span></div>
+          <div class="code"><span>znamo://import/4y9dgb89ow5kt4…</span><span>Copy</span></div>
         </div>
       </div>
     </section>
 
-    <section id="plan" class="section">
-      <div class="wrap">
-        <h2>Local first</h2>
-        <p>
-          Course content is made from portable files: localized Markdown for written
-          material, and JSON for structured course data. These files describe a course's
-          sections, lessons, and tests &mdash; readable, ordinary formats that are easy to
-          inspect, preserve, and move between devices.
-        </p>
-        <p>
-          Course boy is a desktop app and mobile app is soon to come.
-        </p>
+    <section class="cards" aria-label="Why Znamo">
+      <div class="card">
+        <svg width="64" height="32" viewBox="0 0 64 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#2F4438"/><circle cx="48" cy="16" r="16" fill="#CED99D"/></svg>
+        <h3>Yours, on your disk</h3>
+        <p>Courses are files you keep. Print them, back them up, take them anywhere.</p>
+      </div>
+      <div class="card">
+        <svg width="64" height="32" viewBox="0 0 64 32" aria-hidden="true"><circle cx="16" cy="16" r="16" fill="#A0B4DB"/><path d="M48 0 L64 32 L32 32 Z" fill="#E5955A"/></svg>
+        <h3 lang="sr">Učimo jedni od drugih</h3>
+        <p>Students get the course straight from you and pass it on to each other.</p>
+      </div>
+      <div class="card">
+        <svg width="64" height="32" viewBox="0 0 64 32" aria-hidden="true"><path d="M16 0 L32 32 L0 32 Z" fill="#E5955A"/><rect x="32" width="32" height="32" rx="7" fill="#2F4438"/></svg>
+        <h3>Updates follow</h3>
+        <p>Publish a new version and everyone who has the course is offered it.</p>
       </div>
     </section>
 
-    <section id="structure" class="section alt">
-      <div class="wrap">
-        <span class="eyebrow">Built</span>
-        <h2>Open course standard</h2>
-        <p>
-          A course is organized into sections, and each section holds lessons and tests.
-          A lesson is a document (markdown) a teacher or group of teachers writes for students to read; a test is a set
-          of various exercise types a student answers and gets graded on.
-        </p>
-        <p>
-          Nothing about the format is proprietary. Because the package is just files on
-          disk, a course survives the app that made it. Since it's not a binary file it can be easily consumed by other apps or services.
-        </p>
-        <p>
-          Video, images, and other static assets are packaged inside the course's own
-          folder alongside its lessons and tests &mdash; a course never references an
-          asset that lives outside it. That's what makes a course a single, self-contained
-          unit that can be copied, handed off, or shared on the peer network as one thing.
-        </p>
+    <section class="section" id="teachers">
+      <div class="intro">
+        <h2>For teachers</h2>
+        <p class="small">Everything stays on your computer until you choose to publish.</p>
+      </div>
+      <ul class="list">
+        <li><svg width="22" height="22" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="16" fill="#CED99D"/></svg><span>Lessons and tests with many kinds of exercises: multiple choice, fill in the blanks, matching, maps, written calculation and more.</span></li>
+        <li><svg width="22" height="22" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 0 L32 32 L0 32 Z" fill="#E5955A"/></svg><span>Every lesson and test prints well, so a class can work on paper too.</span></li>
+        <li><svg width="22" height="22" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 0 A16 16 0 1 1 15.99 0 Z M16 9 A7 7 0 1 0 16.01 9 Z" fill="#A0B4DB" fill-rule="evenodd"/></svg><span>Save versions as you go, go back to an earlier one, and publish when you're ready.</span></li>
+        <li><svg width="22" height="22" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#2F4438"/></svg><span>Let an AI assistant on your computer help draft lessons and tests. Publishing stays with you.</span></li>
+      </ul>
+    </section>
+
+    <section class="section" id="students">
+      <div class="intro">
+        <h2>For students</h2>
+        <p class="small">Got a code from your teacher?</p>
+      </div>
+      <ul class="list">
+        <li><svg width="22" height="22" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="16" fill="#CED99D"/></svg><span>Download Znamo, choose <strong>Import course</strong> and paste the code. On an Android phone, scan the QR code instead.</span></li>
+        <li><svg width="22" height="22" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 0 L32 32 L0 32 Z" fill="#E5955A"/></svg><span>Once it's downloaded, the course works offline, and your progress stays on your device.</span></li>
+        <li><svg width="22" height="22" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 0 A16 16 0 1 1 15.99 0 Z M16 9 A7 7 0 1 0 16.01 9 Z" fill="#A0B4DB" fill-rule="evenodd"/></svg><span>When your teacher publishes a new version, you're offered it, and you can go back to the one you had.</span></li>
+      </ul>
+    </section>
+
+    <section class="sharing" id="sharing">
+      <h2>How sharing works</h2>
+      <div class="steps">
+        <div class="step"><h3>Publish</h3><p>Your course goes online, reachable only with its code. No account, and no Znamo server in between.</p></div>
+        <div class="step"><h3>Share the code</h3><p>Send it in a message, or show its QR code in class.</p></div>
+        <div class="step"><h3>Pass it on</h3><p>Everyone who has the course shares it with the next student, so it stays available while you're offline. For always on, run a <a href="https://github.com/znamo-app/znamo/tree/main/seeder">seeder</a> on a home server.</p></div>
       </div>
     </section>
 
-    <section id="creation" class="section">
-      <div class="wrap">
-        <span class="eyebrow">Built</span>
-        <h2>Creation experience</h2>
-        <p>
-          Lessons are written in a block-based editor &mdash; headings, formatted text,
-          images, video, audio and other content block types all live in the same document &mdash; and the same
-          document is shown to students in a read-only view, so a lesson looks and
-          behaves the same whether you're writing it or taking it.
-        </p>
-        <div class="grid grid-3">
-          <div class="card"><h3>Numeric template</h3><p>A story with variables and a formula.</p></div>
-          <div class="card"><h3>Multiple choice</h3><p>One, several, or no correct options.</p></div>
-          <div class="card"><h3>Word types</h3><p>Tag highlighted words by grammatical type.</p></div>
-          <div class="card"><h3>Missing words</h3><p>Fill in the blank in a passage.</p></div>
-          <div class="card"><h3>Region picker</h3><p>Click the correct shapes on a diagram.</p></div>
-          <div class="card"><h3>Region marker</h3><p>Mark regions on an uploaded or preset diagram.</p></div>
-          <div class="card"><h3>Region label</h3><p>Type the name for each numbered region.</p></div>
-        </div>
-        <p class="note">
-          Exercise types &mdash; and potentially other parts of the app &mdash; are
-          planned to be extendable through third-party plugins, similar to how editors
-          like VS Code support extensions. Not built yet; it's part of the direction the
-          app is heading.
-        </p>
+    <section class="band">
+      <div class="text">
+        <p class="title" lang="sr">Znanje pripada svima.</p>
+        <p class="sub">Knowledge belongs to everyone. Znamo is free and open source.</p>
       </div>
+      <a class="btn btn-sage" href="https://github.com/znamo-app/znamo">See the code on GitHub</a>
     </section>
 
-    <section id="print" class="section alt">
-      <div class="wrap">
-        <span class="eyebrow">Built</span>
-        <h2>Print-friendly</h2>
-        <p>
-          The same lesson and test that render on screen also have a print layout, so
-          paper is a first-class way to take a course &mdash; not an afterthought. No
-          device and no network are required to use a printed course; a teacher can
-          author on Course boy and hand out paper without either side needing the app
-          again.
-        </p>
-      </div>
-    </section>
-
-    <section id="ownership" class="section">
-      <div class="wrap">
-        <span class="eyebrow roadmap">Roadmap</span>
-        <h2>Ownership &amp; control</h2>
-        <p>
-          A course's publishing key doesn't have to belong to one person. The plan is
-          m-of-n multisig control over a course's identity, so an individual teacher can
-          own a course outright, or a school can require several staff members to agree
-          before a new version goes out.
-        </p>
-      </div>
-    </section>
-
-    <section id="ai-teacher" class="section">
-      <div class="wrap">
-        <span class="eyebrow roadmap">Roadmap</span>
-        <h2>An AI co-author for teachers</h2>
-        <p>
-          An agent that reads a lesson's content and suggests exercises to pair with
-          it, and recommends how to structure a new course &mdash; how many sections,
-          what exercise types fit the subject &mdash; instead of a teacher starting
-          from a blank editor every time.
-        </p>
-        <div class="grid grid-3">
-          <div class="card"><h3>Exercise suggestions</h3><p>Reads a lesson and proposes exercises, and drafts, that fit it.</p></div>
-          <div class="card"><h3>Course structure advice</h3><p>Recommends how to break a subject into sections, lessons, and tests.</p></div>
-          <div class="card"><h3>MCP-native</h3><p>Course authoring exposed as MCP tools, so a teacher can build a course from Claude, or any other MCP client &mdash; not only Course boy's own editor.</p></div>
-        </div>
-      </div>
-    </section>
-
-    <section id="ai-student" class="section alt">
-      <div class="wrap">
-        <span class="eyebrow roadmap">Roadmap</span>
-        <h2>An AI companion for students</h2>
-        <p>
-          A student can talk with the agent through a plain text interface, or interact
-          with an animated mascot instead &mdash; the same agent that helps teachers
-          author courses, offering a hint on a stuck question, a short explanation of
-          why an answer was marked wrong, encouragement to keep going.
-        </p>
-        <p>
-          The same agent can also help figure out what to learn next &mdash; from a
-          stated goal, an existing hobby, or a course already underway.
-        </p>
-        <div class="grid grid-3">
-          <div class="card"><h3>Goal-based paths</h3><p>Say "electrical engineering" and get a path through the math, physics, and electronics courses it builds on.</p></div>
-          <div class="card"><h3>Hobby-based discovery</h3><p>Mention an interest like 3D printing or composting and get courses that build on it.</p></div>
-          <div class="card"><h3>Mid-course suggestions</h3><p>While taking a course, it points to other courses that would fill a gap or go deeper on the topic.</p></div>
-        </div>
-      </div>
-    </section>
-
-    <section id="sharing" class="section">
-      <div class="wrap">
-        <span class="eyebrow">Built</span>
-        <h2>Peer-to-peer sharing</h2>
-        <p>
-          Courses can be shared in a P2P fashion. Either through a hole-punch network, via pen-drive or handing out prited copies.
-          There is no need for cloud or servers to support the network. Blinded seedbox like services can be used to kick-start the seeding
-          of new courses but are not required nodes in the network. As long as you can hand out your course to students, every student that downloads your course becomes a seeder.
-        </p>
-        <p>
-          A course can also be gated to a set of vetted peers, so only people a teacher
-          has explicitly invited can import it.
-        </p>
-      </div>
-    </section>
-
-    <section id="versioning" class="section alt">
-      <div class="wrap">
-        <span class="eyebrow">Built</span>
-        <h2>Version control</h2>
-        <p>
-          A course is edited as a draft, and a teacher explicitly cuts a version when
-          it's ready to go out. Sharing on the P2P network always points at a specific version, not a moving draft.
-        </p>
-        <div class="grid grid-4">
-          <div class="card"><span class="step">1</span><h3>Draft</h3><p>Edit sections, lessons, and tests freely.</p></div>
-          <div class="card"><span class="step">2</span><h3>Cut a version</h3><p>Snapshot the draft as something shareable.</p></div>
-          <div class="card"><span class="step">3</span><h3>Publish</h3><p>Choose which version students see.</p></div>
-          <div class="card"><span class="step">4</span><h3>Revert</h3><p>Bring an older version back into the draft.</p></div>
-        </div>
-      </div>
-    </section>
-
-    <section id="devices" class="section alt">
-      <div class="wrap">
-        <h2>Mobile &amp; desktop</h2>
-        <p>
-          <span class="eyebrow" style="display:inline">Built</span> &mdash; Course boy runs
-          today as a desktop app (Electron), with the full authoring and peer-to-peer
-          experience available. Mobile app will also be available. Browser is not a good fit because the P2P layer uses UDP sockets which browsers don't expose.
-        </p>
-      </div>
-    </section>
-
-    <section id="privacy" class="section">
-      <div class="wrap">
-        <span class="eyebrow">Built</span>
-        <h2>Easy onboarding for non-technical teachers</h2>
-        <p>
-          Getting started only takes a nickname. A teacher who just wants to write a
-          course, print it, or hand it out on a pen-drive never has to touch a keypair
-          to do it. Students never need one at all.
-        </p>
-        <p>
-          Setting up a sharing identity is a separate, dedicated onboarding step of its
-          own &mdash; it only shows up once a teacher is ready to publish a course over
-          the Pear runtime network, not before. Peer-to-peer work runs in a separate
-          native worker, and sharing is always an explicit choice; the keypair behind it
-          is a teacher's persistent sharing identity, so it should be protected.
-        </p>
-      </div>
-    </section>
   </main>
 
-  <footer class="footer">
-    <div class="wrap footer-inner">
-      <span>Course boy is licensed under <a href="https://github.com/sljuka/course-boy/blob/main/LICENSE" target="_blank" rel="noopener">AGPL-3.0-or-later</a>.</span>
-      <a href="https://github.com/sljuka/course-boy" target="_blank" rel="noopener">github.com/sljuka/course-boy</a>
-    </div>
+  <footer>
+    <p>© 2026 Znamo · <a href="https://github.com/znamo-app/znamo/blob/main/LICENSE">AGPL-3.0</a></p>
+    <nav aria-label="Footer">
+      <a href="mailto:hello@znamo.app">hello@znamo.app</a>
+      <a href="https://github.com/znamo-app/znamo">GitHub</a>
+      <a href="https://github.com/znamo-app/znamo/blob/main/SECURITY.md">Security</a>
+    </nav>
   </footer>
+
+</div>
 </body>
 </html>
