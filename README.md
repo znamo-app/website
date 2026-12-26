@@ -24,3 +24,12 @@ npm run check:size   # every page fits the first TCP round trip (< 14 KB gzipped
 - A `draft` language (Croatian, Bosnian for now) is built and in the menu, but has `noindex`, no hreflang,
   and isn't picked automatically. Make it live once a native speaker has read it and the app speaks it.
 - To add a language: a copy file next to the others, an entry in `locales.ts` and in `src/i18n/index.ts`.
+
+## Search engines and link previews
+
+- `public/robots.txt` points to `/sitemap.xml` (`src/pages/sitemap.xml.ts`), which lists the live
+  languages with their hreflang alternates; drafts stay out.
+- Every page has Open Graph tags with `public/og.png` (1200×630, the same picture for every
+  language), and language pages describe the app as structured data (`SoftwareApplication`).
+- After a deploy: add `znamo.app` to Google Search Console (a TXT record at the domain), submit the
+  sitemap, and import it into Bing Webmaster Tools.

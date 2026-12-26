@@ -83,9 +83,9 @@ export const hr: Copy = {
     title: "Za učenike i roditelje",
     intro: "Dobili ste kod od nastavnika?",
     items: [
-      "Preuzmite Znamo, odaberite <strong>Uvezi tečaj</strong> i zalijepite kod. Na Android mobitelu umjesto toga skenirajte QR kod.",
+      "Preuzmite Znamo na računalo ili Android mobitel. Odaberite <strong>Uvezi tečaj</strong> i unesite kod, ili na mobitelu skenirajte QR kod tečaja.",
       "Kad se preuzme, tečaj radi bez interneta.",
-      "Kad nastavnik objavi novu verziju, dobit ćete ponudu da je preuzmete, a uvijek se možete vratiti na onu koju ste imali.",
+      "Kad nastavnik objavi novu verziju tečaja, dobit ćete ponudu da je preuzmete, a uvijek se možete vratiti na onu koju ste imali. Programi, nizovi tečajeva koje nastavnik složi, ažuriraju se sami.",
     ],
     parents:
       "<strong>Za roditelje:</strong> odgovori i napredak vašeg djeteta ostaju na vašem uređaju. Bez korisničkog računa, bez oglasa, bez prijave.",

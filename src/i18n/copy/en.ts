@@ -119,9 +119,9 @@ export const en: Copy = {
     title: "For students and parents",
     intro: "Got a code from your teacher?",
     items: [
-      "Download Znamo, choose <strong>Import course</strong> and paste the code. On an Android phone, scan the QR code instead.",
+      "Download Znamo on your computer or Android phone. Choose <strong>Import course</strong> and enter the code, or scan the course's QR code on your phone.",
       "Once it's downloaded, the course works without internet.",
-      "When your teacher publishes a new version, you're offered it, and you can always go back to the one you had.",
+      "When your teacher publishes a new version of a course, you're offered it, and you can always go back to the one you had. Programs, the series of courses a teacher puts together, update on their own.",
     ],
     parents:
       "<strong>For parents:</strong> your child's answers and progress stay on your device. No account, no ads, nothing to sign up for.",
