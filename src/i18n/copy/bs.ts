@@ -110,6 +110,7 @@ export const bs: Copy = {
   schools: {
     title: "Za škole i timove nastavnika",
     items: [
+      "Složite kurseve u program, na primjer cijelu godinu jednog predmeta, i podijelite ga jednim kodom.",
       "Više nastavnika može zajedno voditi jedan kurs. Nova verzija izlazi tek kad je odobri većina njih.",
       "Držite kurseve na mreži danonoćno, s malog kućnog servera ili Raspberry Pi računara.",
     ],

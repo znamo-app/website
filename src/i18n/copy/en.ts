@@ -148,6 +148,7 @@ export const en: Copy = {
   schools: {
     title: "For schools and teaching teams",
     items: [
+      "Put courses together into a program, such as a whole year of a subject, and share it with one code.",
       "Several teachers can run one course together. A new version goes out only when most of them approve.",
       "Keep your courses online around the clock from a small home server or a Raspberry Pi.",
     ],

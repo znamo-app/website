@@ -112,6 +112,7 @@ export const hr: Copy = {
   schools: {
     title: "Za škole i timove nastavnika",
     items: [
+      "Složite tečajeve u program, na primjer cijelu godinu jednog predmeta, i podijelite ga jednim kodom.",
       "Više nastavnika može zajedno voditi jedan tečaj. Nova verzija izlazi tek kad je odobri većina njih.",
       "Držite tečajeve dostupnima danonoćno, s malog kućnog poslužitelja ili računala Raspberry Pi.",
     ],
