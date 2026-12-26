@@ -3,6 +3,7 @@
 The website of [Znamo](https://github.com/znamo-app/znamo), built with [Astro](https://astro.build)
 as static pages, one per language, and served by nginx (`Dockerfile`, `nginx.conf`), deployed with Coolify.
 The Manrope font is in `public/fonts/` (SIL Open Font License, `public/fonts/OFL.txt`). No outside requests.
+The dice and printer icons are from [Lucide](https://lucide.dev) (ISC licence), the same ones the app uses.
 
 ```sh
 npm install
